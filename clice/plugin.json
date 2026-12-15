@@ -2,16 +2,12 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "id": "deretame.clice",
   "name": "%plugin.name%",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "winc": ">=0.2.713",
   "description": "%plugin.description%",
-  "permissions": [{ "kind": "process", "command": "clice" }],
-  "requires": [
-    {
-      "program": "clice",
-      "message": "%requirement.clice%",
-      "url": "https://github.com/clice-io/clice/releases"
-    }
+  "permissions": [
+    { "kind": "process", "command": "clice" },
+    { "kind": "process", "command": "pixi" }
   ],
   "problemPatterns": {
     "clice": [
@@ -47,7 +43,30 @@
     ],
     "commands": [
       {
+        "id": "install",
+        "title": "%command.install%",
+        "command": "pixi",
+        "args": ["global", "install", "-c", "https://conda.clice.io", "clice"],
+        "shell": false,
+        "in": "terminal",
+        "confirm": "%command.install.confirm%",
+        "requires": [
+          {
+            "program": "pixi",
+            "message": "%requirement.pixi%",
+            "url": "https://pixi.sh/latest/"
+          }
+        ]
+      },
+      {
         "id": "index",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.index%",
         "command": "clice",
         "args": ["index", "-j", "${setting:jobs}"],
@@ -67,6 +86,13 @@
       },
       {
         "id": "index-stats",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.indexStats%",
         "command": "clice",
         "args": ["index", "stats"],
@@ -85,6 +111,13 @@
       },
       {
         "id": "lint",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.lint%",
         "command": "clice",
         "args": ["lint", "-j", "${setting:jobs}"],
@@ -105,6 +138,13 @@
       },
       {
         "id": "format",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.format%",
         "command": "clice",
         "args": ["format", "-j", "${setting:jobs}"],
@@ -125,6 +165,13 @@
       },
       {
         "id": "format-check",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.formatCheck%",
         "command": "clice",
         "args": ["format", "--check", "-j", "${setting:jobs}"],
@@ -145,6 +192,13 @@
       },
       {
         "id": "show-command",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.showCommand%",
         "command": "clice",
         "args": ["command", "${file:path}"],
@@ -165,6 +219,13 @@
       },
       {
         "id": "file-deps",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.fileDeps%",
         "command": "clice",
         "args": ["query", "file-deps", "${file:path}"],
@@ -186,6 +247,13 @@
       },
       {
         "id": "analyze-modules",
+        "requires": [
+          {
+            "program": "clice",
+            "message": "%requirement.clice%",
+            "url": "https://github.com/clice-io/clice/releases"
+          }
+        ],
         "title": "%command.analyzeModules%",
         "command": "clice",
         "args": ["analyze", "modules"],

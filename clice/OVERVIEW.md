@@ -7,7 +7,8 @@ format it, show a file's compile command, list its dependencies and analyze its 
 clice is built on LLVM/Clang but redesigned around crash-isolated worker processes, C++20
 modules, compilation contexts for headers and non-self-contained files, and a persisted
 project index. The plugin itself is declarative: it runs the `clice` you installed and never
-downloads or installs anything.
+downloads or installs anything. Winc's plugin model has no runtime and no download API, so
+installing clice stays an explicit step.
 
 ## Requirements
 
@@ -31,6 +32,21 @@ clice --help
 The release archive carries clice's own Clang resource directory in `lib/clang/...` next to
 `bin`. Keep the archive layout when extracting; do not copy `clice.exe` alone. Programs
 installed after Winc started are found after Winc restarts.
+
+### One-click install with pixi
+
+The command palette offers **clice: Install with pixi**, which runs the official channel
+install:
+
+```shell
+pixi global install -c https://conda.clice.io clice
+```
+
+It needs [pixi](https://pixi.sh) 0.40 or later. pixi downloads the binary, verifies the
+package and puts `clice` on `PATH`; restart Winc afterwards so it sees the new `PATH`. The
+plugin still never downloads anything itself: the command is a visible `pixi` invocation you
+approve, and the confirmation dialog says so. Without pixi, use the release archive or conda
+from the table above.
 
 clice asks the compiler of each compile command about its target, system headers and default
 standard. That compiler must be available in the environment Winc starts clice with. For an
@@ -60,6 +76,7 @@ compilation contexts can be switched from the code action menu.
 
 | Command | Where | What it does |
 | ------- | ----- | ------------ |
+| clice: Install with pixi | Command palette | Runs `pixi global install -c https://conda.clice.io clice`. Needs pixi; restart Winc after it finishes. |
 | clice: Index Project | Toolbar, folder menu | Saves all files and runs `clice index -j <jobs>` in the background. The persisted index makes the next server start warm. |
 | clice: Show Index Statistics | Folder menu | Runs `clice index stats` in the background: index size, translation units, shards and symbols. |
 | clice: Lint Project | Toolbar, folder menu | Saves all files and runs `clice lint -j <jobs>` in the background. clang-tidy findings and compiler warnings appear as diagnostics with their check names. |
@@ -106,7 +123,8 @@ for CMake, Meson, Bazel, Make and other build systems.
 ## Troubleshooting
 
 - **The plugin page says clice is missing.** Run `clice --version` in a terminal Winc can see.
-  Add the folder containing the executable to `PATH`, then restart Winc.
+  Add the folder containing the executable to `PATH`, then restart Winc. With pixi installed,
+  run **clice: Install with pixi** from the command palette instead.
 - **No compilation database.** Configure with `cmake -B build
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, or generate one with `bear`, `compiledb`, Meson or your
   build system. clice also needs a compiler it can query.

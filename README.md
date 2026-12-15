@@ -20,11 +20,15 @@ Plugin id: `deretame.clice`.
 
    Release archives are on the [clice releases page](https://github.com/clice-io/clice/releases).
    On Windows, extract the zip and add the folder containing `clice.exe` (the archive's
-   `clice/bin`) to `PATH`. With pixi:
+   `clice/bin`) to `PATH`. With pixi, run **clice: Install with pixi** from the command palette,
+   or the same command yourself:
 
    ```shell
    pixi global install -c https://conda.clice.io clice
    ```
+
+   The plugin is declarative and cannot download binaries itself; the command only runs pixi.
+   Restart Winc afterwards.
 
 5. Generate a compilation database for the project. With CMake:
 
@@ -108,8 +112,8 @@ command references, setting references, problem-pattern groups and the repositor
 1. 在 Winc 中打开「设置 → 插件 → 添加插件 → 从 Git 地址安装」，输入
    `https://github.com/deretame/winc-plugin-clice`，安装并启用 clice 插件，批准运行 `clice`。
 2. 安装 clice 并加入 `PATH`（发布包见 clice 的 releases 页面，Windows 上把压缩包里的
-   `clice/bin` 加入 `PATH`；也可以用
-   `pixi global install -c https://conda.clice.io clice`）。
+   `clice/bin` 加入 `PATH`；装了 pixi 的话，在命令面板运行 **clice：用 pixi 安装**，或自己执行
+   `pixi global install -c https://conda.clice.io clice`，完成后重启 Winc）。
 3. 为项目生成 `compile_commands.json`，CMake 用
    `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`。
 4. 打开 C/C++ 文件，按提示为项目启用语言服务器。
