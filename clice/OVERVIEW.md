@@ -136,6 +136,11 @@ for CMake, Meson, Bazel, Make and other build systems.
   command must be on the `PATH` of the Winc process, along with any runtime it needs.
 - **Diagnostics are duplicated with clangd.** Both servers are running. Configure one command
   per language in **Settings → Language Servers**, or disable the plugin while you use clangd.
+- **No definition of `std::mutex` or another standard type is found.** Winc does not start
+  plugin servers while **Settings → Modules → Language Servers** is off, and it asks for the
+  project's approval before the first start. Enable the module, open a C or C++ file and approve
+  `clice serve` for the project; the plugin cannot switch the module on itself. Syntax
+  highlighting alone comes from Winc's tree-sitter grammars, not from clice.
 - **The server stops or crashes.** Open the clice output panel in the status bar. Session logs
   are under `<workspace>/.clice/logs/`; attach the newest one to a clice issue.
 - **A project file is outside the index.** Run **clice: Index Project** after generating or
