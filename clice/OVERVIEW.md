@@ -128,6 +128,10 @@ for CMake, Meson, Bazel, Make and other build systems.
 - **No compilation database.** Configure with `cmake -B build
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, or generate one with `bear`, `compiledb`, Meson or your
   build system. clice also needs a compiler it can query.
+- **Index reports 0 translation units.** Indexing is incremental. The first run builds every
+  translation unit; a later run reports 0 when no source, header or compile command changed,
+  which is not a failure. `clice index stats` shows the persisted counts. To rebuild from
+  scratch, remove `.clice/cache` and run **clice: Index Project** again.
 - **clice cannot find system headers or the compiler.** The compiler named by the compile
   command must be on the `PATH` of the Winc process, along with any runtime it needs.
 - **Diagnostics are duplicated with clangd.** Both servers are running. Configure one command
