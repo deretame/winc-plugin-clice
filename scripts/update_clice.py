@@ -20,7 +20,6 @@ import sys
 import tarfile
 import tempfile
 import threading
-import time
 import urllib.error
 import urllib.request
 import zipfile
@@ -175,7 +174,10 @@ def extract(archive: Path, destination: Path) -> Path:
                 bundle.extract(member, destination)
     else:
         with tarfile.open(archive) as bundle:
-            bundle.extractall(destination, filter="data")
+            try:
+                bundle.extractall(destination, filter="data")
+            except TypeError:  # Python before 3.12 has no extraction filter
+                bundle.extractall(destination)
     pattern = "clice.exe" if sys.platform == "win32" else "clice"
     candidates = sorted(destination.rglob(pattern))
     binaries = [
@@ -487,7 +489,6 @@ def add_changelog_entry(version: str, tag: str, date: str) -> None:
 
 
 def write_support(
-    support: dict,
     channel: str,
     tag: str,
     released: str,
@@ -593,7 +594,6 @@ def main() -> int:
                 add_changelog_entry(new_version, tag, today)
                 log(f"Bumped plugin {old_version} -> {new_version}")
         write_support(
-            support,
             channel,
             tag,
             released,

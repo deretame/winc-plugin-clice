@@ -11,7 +11,7 @@ Plugin id: `deretame.clice`.
 1. Update Winc to 0.2.713 or later.
 2. Open **Settings → Plugins → Add plugin → Install from Git URL** and enter
    `https://github.com/deretame/winc-plugin-clice`.
-3. Install **clice**, enable it and approve running `clice`.
+3. Install the **clice** plugin, enable it and approve running `clice`.
 4. Install clice itself and put it on `PATH`:
 
    ```shell
