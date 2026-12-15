@@ -74,6 +74,9 @@ Project commands appear when the project folder has `compile_commands.json`, a
 `.clice/clice.local.toml`. The file commands additionally need a C, C++, Objective-C or
 Objective-C++ file.
 
+File Dependencies and Analyze Modules read the persisted index; run **clice: Index Project**
+after changing the compilation database or the project's sources.
+
 Formatting the whole file with the language server still works through **Format Document**
 (`Ctrl+Alt+L` on Windows and Linux); clice provides full and range formatting over LSP.
 
