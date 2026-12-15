@@ -1,0 +1,19 @@
+{
+  "plugin.name": "clice",
+  "plugin.description": "使用 clice 提供 C/C++ 语言服务器、项目索引、lint 与格式化。",
+  "requirement.clice": "安装 clice 并将其加入 PATH。插件会以 \"clice serve\" 启动 C/C++ 语言服务器，并用 clice 命令行执行项目操作。",
+  "setting.jobs.title": "并行任务数",
+  "setting.jobs.description": "索引、lint 与格式化使用的进程数。0 表示按 CPU 核数。",
+  "command.index": "clice：索引项目",
+  "command.indexStats": "clice：显示索引统计",
+  "command.lint": "clice：Lint 项目",
+  "command.format": "clice：格式化项目",
+  "command.format.confirm": "就地格式化构建涉及的每个 C/C++ 文件？",
+  "command.formatCheck": "clice：检查项目格式",
+  "command.showCommand": "clice：显示编译命令",
+  "command.fileDeps": "clice：显示文件依赖",
+  "command.analyzeModules": "clice：分析模块",
+  "button.index": "索引",
+  "button.lint": "Lint",
+  "button.format": "格式化"
+}

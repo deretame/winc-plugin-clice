@@ -1,0 +1,269 @@
+{
+  "$schema": "https://winc.si/schema/plugin.schema.json",
+  "id": "deretame.clice",
+  "name": "%plugin.name%",
+  "version": "1.0.0",
+  "winc": ">=0.2.713",
+  "description": "%plugin.description%",
+  "permissions": [{ "kind": "process", "command": "clice" }],
+  "requires": [
+    {
+      "program": "clice",
+      "message": "%requirement.clice%",
+      "url": "https://github.com/clice-io/clice/releases"
+    }
+  ],
+  "problemPatterns": {
+    "clice": [
+      {
+        "regexp": "^(.*?):(\\d+):(\\d+): (error|warning|note): (.*?)(?: \\[([^\\]]+)\\])?$",
+        "file": 1,
+        "line": 2,
+        "column": 3,
+        "severity": 4,
+        "message": 5,
+        "code": 6
+      }
+    ]
+  },
+  "contributes": {
+    "settings": [
+      {
+        "key": "jobs",
+        "title": "%setting.jobs.title%",
+        "description": "%setting.jobs.description%",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 256,
+        "integer": true
+      }
+    ],
+    "languageServers": [
+      { "language": "c", "command": "clice serve" },
+      { "language": "cpp", "command": "clice serve" },
+      { "language": "objective-c", "command": "clice serve" },
+      { "language": "objective-cpp", "command": "clice serve" }
+    ],
+    "commands": [
+      {
+        "id": "index",
+        "title": "%command.index%",
+        "command": "clice",
+        "args": ["index", "-j", "${setting:jobs}"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "index-stats",
+        "title": "%command.indexStats%",
+        "command": "clice",
+        "args": ["index", "stats"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "lint",
+        "title": "%command.lint%",
+        "command": "clice",
+        "args": ["lint", "-j", "${setting:jobs}"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "problemPattern": "clice",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "format",
+        "title": "%command.format%",
+        "command": "clice",
+        "args": ["format", "-j", "${setting:jobs}"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "confirm": "%command.format.confirm%",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "format-check",
+        "title": "%command.formatCheck%",
+        "command": "clice",
+        "args": ["format", "--check", "-j", "${setting:jobs}"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "save": "all",
+        "problemPattern": "clice",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "show-command",
+        "title": "%command.showCommand%",
+        "command": "clice",
+        "args": ["command", "${file:path}"],
+        "shell": false,
+        "cwd": "${file:dir}",
+        "in": "terminal",
+        "save": "all",
+        "when": {
+          "languages": ["c", "cpp", "objective-c", "objective-cpp"],
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "file-deps",
+        "title": "%command.fileDeps%",
+        "command": "clice",
+        "args": ["query", "file-deps", "${file:path}"],
+        "shell": false,
+        "cwd": "${file:dir}",
+        "in": "background",
+        "output": { "to": "newDocument", "language": "json" },
+        "save": "all",
+        "when": {
+          "languages": ["c", "cpp", "objective-c", "objective-cpp"],
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "id": "analyze-modules",
+        "title": "%command.analyzeModules%",
+        "command": "clice",
+        "args": ["analyze", "modules"],
+        "shell": false,
+        "cwd": "${project:root}",
+        "in": "background",
+        "output": { "to": "newDocument", "language": "json" },
+        "save": "all",
+        "when": {
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      }
+    ],
+    "menus": [
+      { "command": "deretame.clice.index", "where": ["folder"] },
+      { "command": "deretame.clice.index-stats", "where": ["folder"] },
+      { "command": "deretame.clice.lint", "where": ["folder"] },
+      { "command": "deretame.clice.format", "where": ["folder"] },
+      { "command": "deretame.clice.format-check", "where": ["folder"] },
+      { "command": "deretame.clice.analyze-modules", "where": ["folder"] },
+      { "command": "deretame.clice.show-command", "where": ["file", "tab", "editor"] },
+      { "command": "deretame.clice.file-deps", "where": ["file", "tab", "editor"] }
+    ],
+    "buttons": [
+      {
+        "command": "deretame.clice.index",
+        "where": "toolbar",
+        "title": "%button.index%",
+        "icon": "winc:database",
+        "when": {
+          "languages": ["c", "cpp", "objective-c", "objective-cpp"],
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "command": "deretame.clice.lint",
+        "where": "toolbar",
+        "title": "%button.lint%",
+        "icon": "winc:lint",
+        "when": {
+          "languages": ["c", "cpp", "objective-c", "objective-cpp"],
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      },
+      {
+        "command": "deretame.clice.format",
+        "where": "toolbar",
+        "title": "%button.format%",
+        "icon": "winc:format",
+        "when": {
+          "languages": ["c", "cpp", "objective-c", "objective-cpp"],
+          "projectFiles": [
+            "compile_commands.json",
+            "*/compile_commands.json",
+            "clice.toml",
+            ".clice/clice.toml",
+            ".clice/clice.local.toml"
+          ]
+        }
+      }
+    ]
+  }
+}

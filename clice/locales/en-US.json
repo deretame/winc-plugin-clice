@@ -1,0 +1,19 @@
+{
+  "plugin.name": "clice",
+  "plugin.description": "C and C++ language server, project index, lint and formatting with clice.",
+  "requirement.clice": "Install clice and put it on PATH. The plugin runs \"clice serve\" as the C and C++ language server and the clice CLI for project commands.",
+  "setting.jobs.title": "Parallel jobs",
+  "setting.jobs.description": "Processes used by index, lint and format. 0 uses one per CPU.",
+  "command.index": "clice: Index Project",
+  "command.indexStats": "clice: Show Index Statistics",
+  "command.lint": "clice: Lint Project",
+  "command.format": "clice: Format Project",
+  "command.format.confirm": "Format every C and C++ file of the build in place?",
+  "command.formatCheck": "clice: Check Project Formatting",
+  "command.showCommand": "clice: Show Compile Command",
+  "command.fileDeps": "clice: Show File Dependencies",
+  "command.analyzeModules": "clice: Analyze Modules",
+  "button.index": "Index",
+  "button.lint": "Lint",
+  "button.format": "Format"
+}

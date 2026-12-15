@@ -1,0 +1,66 @@
+name: Verify latest clice
+
+on:
+  schedule:
+    # Every day at 05:17 UTC (13:17 in China).
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: Release channel to check
+        type: choice
+        options:
+          - auto
+          - stable
+          - nightly
+        default: auto
+      force:
+        description: Re-check the version already recorded
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: verify-clice
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install clice, run the CLI checks and the LSP handshake
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CHANNEL: ${{ inputs.channel }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ -n "$CHANNEL" ] && [ "$CHANNEL" != "auto" ]; then
+            args+=(--channel "$CHANNEL")
+          fi
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          python3 scripts/update_clice.py "${args[@]}"
+      - name: Validate the plugin after the update
+        run: |
+          python3 -m pip install --quiet jsonschema
+          python3 scripts/validate.py
+      - name: Commit the verified version
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "clice is already up to date; nothing to commit."
+            exit 0
+          fi
+          version=$(python3 -c 'import json;print(json.load(open("clice-version.json"))["version"])')
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add clice/plugin.json clice/CHANGELOG.md clice-version.json
+          git commit -m "chore(clice): verify ${version}"
+          git push
