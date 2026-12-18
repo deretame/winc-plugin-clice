@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- When clice is missing, the notice now offers **Install** (the pixi command) next to **How to
+  Install** (the per-platform `PATH` steps). Requires Winc 0.3.798; Winc re-checks clice when
+  the install finishes, so no restart is needed.
+- Refresh the vendored plugin schema to the 0.3.798 copy, which adds `requires[].install`.
+
 ## 1.1.0
 
 - Add **clice: Install with pixi**, a one-click command that installs clice from the official

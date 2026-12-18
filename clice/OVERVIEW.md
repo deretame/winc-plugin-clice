@@ -12,9 +12,11 @@ installing clice stays an explicit step.
 
 ## Requirements
 
-The plugin starts `clice` by name, so `clice` must be on the `PATH` that Winc sees. A
-compilation database (`compile_commands.json`) is what clice reads to know how each file
-compiles; for CMake projects, configure with `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`.
+The plugin starts `clice` by name, so `clice` must be on the `PATH` that Winc sees. When it
+is missing, Winc's notice offers **Install** (pixi) and **How to Install** (the per-platform
+steps below). A compilation database (`compile_commands.json`) is what clice reads to know
+how each file compiles; for CMake projects, configure with
+`-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`.
 
 | Platform | Install clice |
 | -------- | ------------- |
@@ -30,23 +32,24 @@ clice --help
 ```
 
 The release archive carries clice's own Clang resource directory in `lib/clang/...` next to
-`bin`. Keep the archive layout when extracting; do not copy `clice.exe` alone. Programs
-installed after Winc started are found after Winc restarts.
+`bin`. Keep the archive layout when extracting; do not copy `clice.exe` alone. The **Install**
+button re-checks the search path as soon as its command finishes, so no restart is needed; a
+`PATH` you change yourself is picked up after Winc restarts.
 
-### One-click install with pixi
+### Install with pixi
 
-The command palette offers **clice: Install with pixi**, which runs the official channel
-install:
+The missing-clice notice offers **Install**, and the command palette offers **clice: Install
+with pixi**; both run the official channel install:
 
 ```shell
 pixi global install -c https://conda.clice.io clice
 ```
 
 It needs [pixi](https://pixi.sh) 0.40 or later. pixi downloads the binary, verifies the
-package and puts `clice` on `PATH`; restart Winc afterwards so it sees the new `PATH`. The
-plugin still never downloads anything itself: the command is a visible `pixi` invocation you
-approve, and the confirmation dialog says so. Without pixi, use the release archive or conda
-from the table above.
+package and puts `clice` on `PATH`; Winc re-checks the search path when the command finishes,
+so no restart is needed. The plugin still never downloads anything itself: the command is a
+visible `pixi` invocation you approve, and the confirmation dialog says so. Without pixi, use
+the release archive or conda from the table above and restart Winc after changing `PATH`.
 
 clice asks the compiler of each compile command about its target, system headers and default
 standard. That compiler must be available in the environment Winc starts clice with. For an
@@ -76,7 +79,7 @@ compilation contexts can be switched from the code action menu.
 
 | Command | Where | What it does |
 | ------- | ----- | ------------ |
-| clice: Install with pixi | Command palette | Runs `pixi global install -c https://conda.clice.io clice`. Needs pixi; restart Winc after it finishes. |
+| clice: Install with pixi | Command palette, missing-clice notice | Runs `pixi global install -c https://conda.clice.io clice`. Needs pixi; Winc re-checks clice when it finishes. |
 | clice: Index Project | Toolbar, folder menu | Saves all files and runs `clice index -j <jobs>` in the background. The persisted index makes the next server start warm. |
 | clice: Show Index Statistics | Folder menu | Runs `clice index stats` in the background: index size, translation units, shards and symbols. |
 | clice: Lint Project | Toolbar, folder menu | Saves all files and runs `clice lint -j <jobs>` in the background. clang-tidy findings and compiler warnings appear as diagnostics with their check names. |
@@ -122,9 +125,9 @@ for CMake, Meson, Bazel, Make and other build systems.
 
 ## Troubleshooting
 
-- **The plugin page says clice is missing.** Run `clice --version` in a terminal Winc can see.
-  Add the folder containing the executable to `PATH`, then restart Winc. With pixi installed,
-  run **clice: Install with pixi** from the command palette instead.
+- **The plugin page says clice is missing.** Click **Install** to run the pixi command, or run
+  `clice --version` in a terminal Winc can see, add the folder containing the executable to
+  `PATH` and restart Winc.
 - **No compilation database.** Configure with `cmake -B build
   -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`, or generate one with `bear`, `compiledb`, Meson or your
   build system. clice also needs a compiler it can query.

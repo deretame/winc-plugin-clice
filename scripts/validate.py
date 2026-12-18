@@ -127,6 +127,19 @@ def check_commands(manifest: dict, errors: list[str]) -> None:
             fail(errors, f"keybinding references unknown command: {target}")
 
 
+def check_requires(manifest: dict, errors: list[str]) -> None:
+    commands = manifest.get("contributes", {}).get("commands", [])
+    ids = {command.get("id") for command in commands if isinstance(command.get("id"), str)}
+    groups = [("requires", manifest.get("requires", []))]
+    for command in commands:
+        groups.append((f"command {command.get('id')}", command.get("requires", [])))
+    for where, entries in groups:
+        for entry in entries:
+            install = entry.get("install")
+            if install is not None and install not in ids:
+                fail(errors, f"{where} references unknown install command: {install}")
+
+
 def check_settings(manifest: dict, errors: list[str]) -> None:
     declared = {
         setting.get("key") for setting in manifest.get("contributes", {}).get("settings", [])
@@ -207,6 +220,7 @@ def main() -> int:
         check_schema(manifest, errors)
         check_locales(manifest, errors)
         check_commands(manifest, errors)
+        check_requires(manifest, errors)
         check_settings(manifest, errors)
         check_problem_patterns(manifest, errors)
         check_metadata(manifest, errors)

@@ -2,8 +2,8 @@
   "$schema": "https://winc.si/schema/plugin.schema.json",
   "id": "deretame.clice",
   "name": "%plugin.name%",
-  "version": "1.1.0",
-  "winc": ">=0.2.713",
+  "version": "1.2.0",
+  "winc": ">=0.3.798",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "clice" },
@@ -64,7 +64,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.index%",
@@ -90,7 +91,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.indexStats%",
@@ -115,7 +117,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.lint%",
@@ -142,7 +145,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.format%",
@@ -169,7 +173,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.formatCheck%",
@@ -196,7 +201,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.showCommand%",
@@ -223,7 +229,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.fileDeps%",
@@ -251,7 +258,8 @@
           {
             "program": "clice",
             "message": "%requirement.clice%",
-            "url": "https://github.com/clice-io/clice/releases"
+            "url": "https://github.com/deretame/winc-plugin-clice/blob/main/clice/OVERVIEW.md#requirements",
+            "install": "install"
           }
         ],
         "title": "%command.analyzeModules%",
