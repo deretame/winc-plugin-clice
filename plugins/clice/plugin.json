@@ -1,9 +1,12 @@
 {
   "$schema": "https://winc.si/schema/plugin.schema.json",
+  "manifestVersion": 1,
+  "type": "declarative",
   "id": "deretame.clice",
   "name": "%plugin.name%",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "winc": ">=0.3.798",
+  "license": "MIT",
   "description": "%plugin.description%",
   "permissions": [
     { "kind": "process", "command": "clice" },
