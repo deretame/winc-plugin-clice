@@ -104,7 +104,7 @@ Formatting the whole file with the language server still works through **Format 
 
 | Setting | Default | Meaning |
 | ------- | ------- | ------- |
-| Parallel jobs | `0` | `-j` for index, lint and format. `0` uses one worker per CPU. |
+| Parallel jobs | `0` | `-j` for index, lint and format. `0` uses `[workers] background` from the clice configuration for lint, and one worker per CPU for index and format. |
 
 ## Configuration
 

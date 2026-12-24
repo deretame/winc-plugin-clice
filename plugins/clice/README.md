@@ -57,8 +57,8 @@ cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 | **clice: Install with pixi** | Run the pixi install after approval |
 
 The Index, Lint and Format buttons appear on the plugin toolbar. **Parallel jobs** under
-**Settings → Plugins → clice** sets the processes used by index, lint and format; `0` uses one
-per CPU.
+**Settings → Plugins → clice** sets the processes used by index, lint and format; `0` uses the
+`background` workers from the clice configuration for lint, and one per CPU for index and format.
 
 ## Language server selection
 

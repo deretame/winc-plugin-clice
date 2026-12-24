@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.2
+
+- Point the eight `requires` links at `plugins/clice/OVERVIEW.md`; the old `clice/` path returned
+  404 after the plugin moved.
+- Declare `clice` in the top-level `requires`, so opening a C or C++ file without clice offers
+  **Install** instead of a plain language-server warning.
+- Run **Show Compile Command** and **Show File Dependencies** from `${project:root}`, so clice
+  finds a database in a configuration folder such as `cmake-build-debug/`.
+- Correct the Parallel jobs text: `0` uses `[workers] background` from the clice configuration
+  for lint, and one worker per CPU for index and format.
+
 ## 1.2.1
 
 - Move the plugin to `plugins/clice` and add the `manifestVersion`, `type` and `license` fields
