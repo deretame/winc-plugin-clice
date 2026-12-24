@@ -37,8 +37,9 @@ Plugin id: `deretame.clice`.
 
 6. Open a C or C++ file and enable the language server for the project when Winc asks.
 
-The plugin is also listed in Winc's community plugins after the repository is tagged with the
-`winc-plugin` GitHub topic.
+The plugin is published through the [Winc Registry](https://github.com/DEEIX-AI/winc-registry) as
+`deretame.clice`, pinned to a commit in this repository. After the registration is merged it
+appears in **Settings → Plugins → Browse** and updates against the catalog version.
 
 ## What it adds
 
@@ -50,8 +51,9 @@ The plugin is also listed in Winc's community plugins after the repository is ta
 | Settings | Parallel jobs for index, lint and format |
 
 The plugin runs only the installed `clice`; it never downloads or installs binaries. See
-[`clice/OVERVIEW.md`](clice/OVERVIEW.md) for requirements, every command, setup per platform,
-configuration and troubleshooting.
+[`plugins/clice/README.md`](plugins/clice/README.md) for the plugin overview and
+[`plugins/clice/OVERVIEW.md`](plugins/clice/OVERVIEW.md) for requirements, every command, setup
+per platform, configuration and troubleshooting.
 
 ## How the server is selected
 
@@ -93,12 +95,16 @@ python3 scripts/update_clice.py --dry-run --force --binary /path/to/clice --tag 
 ```shell
 python3 -m pip install jsonschema
 python3 scripts/validate.py
-"C:\Program Files\Winc\winc.exe" plugin check clice
+"C:\Program Files\Winc\winc.exe" plugin check plugins/clice
 ```
 
-`validate.py` checks `plugin.json` against the vendored Winc plugin schema, locale parity,
-command references, setting references, problem-pattern groups and the repository metadata.
-`winc plugin check` is Winc's own parser and is the final word on the manifest.
+The plugin lives in `plugins/clice/`, the layout the Winc Registry requires: one directory per
+plugin under `plugins/`, with `plugin.json`, `README.md`, `LICENSE` and every referenced file
+inside it. `clice-version.json`, the scripts and the workflows stay at the repository root.
+
+`validate.py` checks `plugins/clice/plugin.json` against the vendored Winc plugin schema, locale
+parity, command references, setting references, problem-pattern groups and the repository
+metadata. `winc plugin check` is Winc's own parser and is the final word on the manifest.
 
 ## 中文说明
 
@@ -120,13 +126,18 @@ command references, setting references, problem-pattern groups and the repositor
    `cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON`。
 4. 打开 C/C++ 文件，按提示为项目启用语言服务器。
 
+插件通过 [Winc Registry](https://github.com/DEEIX-AI/winc-registry) 以 `deretame.clice` 发布，
+注册文件固定到本仓库的某个提交；收录合并后可在「设置 → 插件 → 浏览」看到，并按目录版本更新。
+
 插件只调用本机已安装的 `clice`，不会自行下载或安装任何程序。Winc 在语言未单独配置命令时使用
 插件的 `clice serve`；如果「设置 → 语言服务器」里为 C/C++ 配置了命令，则以那里的命令为准。
 与 clangd 同时运行会重复补全和诊断，二选一即可。
 
 `clice-version.json` 记录插件最近验证过的 clice 版本；GitHub Actions 每天检查新版本，下载并对
 CLI 与 LSP 做同样的冒烟验证，通过后自动更新版本标记和 changelog，失败则保持原版本并让 workflow
-报错。更多命令、配置和排错见 [`clice/OVERVIEW.md`](clice/OVERVIEW.md)。
+报错。插件位于 `plugins/clice/`（Winc Registry 要求每个插件一个 `plugins/<目录>`，清单、README、
+LICENSE 和所有引用文件都在其中）。更多命令、配置和排错见
+[`plugins/clice/OVERVIEW.md`](plugins/clice/OVERVIEW.md)。
 
 ## License
 

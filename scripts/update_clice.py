@@ -27,8 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_PATH = ROOT / "clice" / "plugin.json"
-CHANGELOG_PATH = ROOT / "clice" / "CHANGELOG.md"
+PLUGIN_PATH = ROOT / "plugins" / "clice" / "plugin.json"
+CHANGELOG_PATH = ROOT / "plugins" / "clice" / "CHANGELOG.md"
 SUPPORT_PATH = ROOT / "clice-version.json"
 API = "https://api.github.com/repos/clice-io/clice"
 USER_AGENT = "winc-plugin-clice-updater"
@@ -475,7 +475,7 @@ def update_plugin_version(new_version: str) -> None:
         count=1,
     )
     if count != 1:
-        raise UpdateError("cannot find the version field in clice/plugin.json")
+        raise UpdateError("cannot find the version field in plugins/clice/plugin.json")
     PLUGIN_PATH.write_text(updated, encoding="utf-8")
 
 

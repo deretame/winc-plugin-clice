@@ -11,7 +11,7 @@ from pathlib import Path
 from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
-PLUGIN_DIR = ROOT / "clice"
+PLUGIN_DIR = ROOT / "plugins" / "clice"
 SCHEMA_PATH = ROOT / "schema" / "plugin.schema.json"
 EXPECTED_SCHEMA = "https://winc.si/schema/plugin.schema.json"
 SETTING_REFERENCE = re.compile(r"\$\{setting:([A-Za-z][A-Za-z0-9._-]*)\}")
@@ -78,7 +78,7 @@ def check_locales(manifest: dict, errors: list[str]) -> None:
     locale_dir = PLUGIN_DIR / "locales"
     files = sorted(locale_dir.glob("*.json"))
     if not files:
-        fail(errors, "no locale files in clice/locales")
+        fail(errors, "no locale files in plugins/clice/locales")
         return
     for path in files:
         locale = load_json(path, errors)
@@ -195,9 +195,11 @@ def check_metadata(manifest: dict, errors: list[str]) -> None:
         fail(errors, f"$schema must be {EXPECTED_SCHEMA}")
 
     plugin_id = manifest.get("id")
-    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme = (PLUGIN_DIR / "README.md").read_text(encoding="utf-8")
     if plugin_id and f"`{plugin_id}`" not in readme:
-        fail(errors, f"README.md does not mention plugin id `{plugin_id}`")
+        fail(errors, f"plugins/clice/README.md does not mention plugin id `{plugin_id}`")
+    if not (PLUGIN_DIR / "LICENSE").read_text(encoding="utf-8").strip():
+        fail(errors, "plugins/clice/LICENSE is empty")
 
     version = manifest.get("version")
     changelog = (PLUGIN_DIR / "CHANGELOG.md").read_text(encoding="utf-8")
